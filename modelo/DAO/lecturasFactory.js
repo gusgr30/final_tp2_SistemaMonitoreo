@@ -1,4 +1,4 @@
-import ModeloMemoria from "./notasMemoria.js"
+import ModeloMemoria from "./lecturasMemoria.js"
 import config from "../../config.js"
 
 class Factory {

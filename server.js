@@ -1,13 +1,13 @@
 import config from './config.js';
 import express from 'express';
-import Router from './router/notas.js';
+import Router from './router/lecturas.js';
 
 class Server {
-    #routerNotas = null
+    #routerLecturas = null
     #port
 
     constructor(){
-        this.#routerNotas = new Router().config();
+        this.#routerLecturas = new Router().config();
         this.#port = config.PORT
     }
 
@@ -15,11 +15,8 @@ class Server {
         const app = express()
 
         app.use(express.json())
-        app.use(express.urlencoded({extended: true}))
 
-        app.use(express.static('public'))
-
-        app.use('/api/alumnos', this.#routerNotas)
+        app.use('/api/monitoreo', this.#routerLecturas)
 
         const PORT = this.#port
         const server = app.listen(PORT, () => console.log(`Servidor escuchando en puerto ${PORT}`))

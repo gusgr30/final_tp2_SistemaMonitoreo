@@ -1,5 +1,5 @@
 import express from 'express'
-import Controlador from '../controlador/notas.js'
+import Controlador from '../controlador/lecturas.js'
 
 class Router {
     #router = null
@@ -13,10 +13,9 @@ class Router {
     config(){
         const router = this.#router
 
-        router.post('/entrada', this.#controlador.ingresarNota)
+        router.post('/lecturas', this.#controlador.guardarLectura)
 
-        router.get('/listado{/:materia}', this.#controlador.listarNotas)
-        router.get('/promedio/:materia/:nombre', this.#controlador.promedioAlumno)
+        router.get('/sensores', this.#controlador.listarSensores)
 
         return router
     }
